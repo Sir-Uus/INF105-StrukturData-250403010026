@@ -23,8 +23,8 @@ class LinkedQueue:
             self._front = new_node
         else:
             self._rear.next = new_node
-            self._rear = new_node
-            self._size += 1
+        self._rear = new_node
+        self._size += 1
 
     def dequeue(self):
         if self.is_empty():
