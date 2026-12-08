@@ -12,7 +12,7 @@
 
 ![Hasil Tugas 1](./img/tugas_1.png)
 
-Tree tersebut tidak termasuk dalam kategori full, Complete, perfect, skewed Binary Tree karena karena terdapat parent (C) yang child kiri nya kosong sedangkan child kanan nya terisi kalau misal child kanan nya kosong dan child kiri nya terisi maka dapat disebut complete binary tree karena harus dari kiri ke kanan
+Tree tersebut tidak termasuk dalam kategori full, Complete, perfect, skewed Binary Tree karena karena terdapat parent (C) yang child kiri nya kosong sedangkan child kanan nya terisi kalau misal child kanan nya kosong dan child kiri nya terisi maka dapat disebut complete binary tree karena harus dari kiri ke kanan.
 
 ## Pertanyaan Analisis 2: Mengapa Post-Order, bukan Pre-Order
 
