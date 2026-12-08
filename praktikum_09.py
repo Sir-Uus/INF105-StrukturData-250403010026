@@ -42,3 +42,74 @@ class BinaryTree:
         if node.left is None and node.right is None:
             return 1
         return self.count_leaves(node.left) + self.count_leaves(node.right)
+
+    def preorder_traversal(self, node, result=None):
+        """Penelusuran NLR (Node -> Left -> Right)."""
+        if result is None:
+            result = []
+        if node is not None:
+            result.append(node.data)
+            self.preorder_traversal(node.left, result)
+            self.preorder_traversal(node.right, result)
+        return result
+
+    def inorder_traversal(self, node, result=None):
+        """Penelusuran LNR (Left -> Node -> Right)."""
+        if result is None:
+            result = []
+        if node is not None:
+            self.inorder_traversal(node.left, result)
+            result.append(node.data)
+            self.inorder_traversal(node.right, result)
+        return result
+
+    def postorder_traversal(self, node, result=None):
+        """Penelusuran LRN (Left -> Right -> Node)."""
+        if result is None:
+            result = []
+        if node is not None:
+            self.postorder_traversal(node.left, result)
+            self.postorder_traversal(node.right, result)
+            result.append(node.data)
+        return result
+
+
+def calculate_total_size(node):
+    """Menghitung total ukuran direktori dengan pola Post-Order (LRN)."""
+    if node is None:
+        return 0
+
+    left_size = calculate_total_size(node.left)
+    right_size = calculate_total_size(node.right)
+    own_size = node.data[1]
+
+    return left_size + right_size + own_size
+
+
+if __name__ == "__main__":
+
+    # tugas analisis 1
+    tree = BinaryTree("A")
+    tree.root.left = TreeNode("B")
+    tree.root.right = TreeNode("C")
+    tree.root.left.left = TreeNode("D")
+    tree.root.left.right = TreeNode("E")
+    tree.root.right.right = TreeNode("F")
+
+    # print("fungsi get_height   :", tree.get_height(tree.root))
+    # print("fungsi count_nodes  :", tree.count_nodes(tree.root))
+    # print("fungsi count_leaves :", tree.count_leaves(tree.root))
+
+    print("Pre-Order :", tree.preorder_traversal(tree.root))
+    print("In-Order  :", tree.inorder_traversal(tree.root))
+    print("Post-Order:", tree.postorder_traversal(tree.root))
+
+    fs = BinaryTree(("Root", 0))
+    fs.root.left = TreeNode(("Dokumen", 0))
+    fs.root.right = TreeNode(("Media", 0))
+    fs.root.left.left = TreeNode(("Skripsi.pdf", 2400))
+    fs.root.left.right = TreeNode(("Laporan.docx", 600))
+    fs.root.right.left = TreeNode(("Video_Demo.mp4", 15000))
+
+    total = calculate_total_size(fs.root)
+    print("Total ukuran Root:", total, "KB")
